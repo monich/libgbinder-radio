@@ -639,6 +639,7 @@ radio_base_resp_handler(
 
         /* Temporary ref */
         g_object_ref(self);
+        radio_request_ref(req);
 
         /* It's no longer pending */
         g_hash_table_remove(priv->pending, KEY(info->serial));
@@ -682,6 +683,7 @@ radio_base_resp_handler(
 
         radio_base_submit_queued_requests(self);
         radio_base_reset_timeout(self);
+        radio_request_unref(req);
         g_object_unref(self);
     } else {
         const char* name = radio_resp_name2(self->instance, code);
